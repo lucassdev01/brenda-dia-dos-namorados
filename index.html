@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brenda ❤️</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="hero">
+
+        <div class="card">
+
+            <img
+                class="cover"
+                src="imagens/foto-capa.png"
+                alt="Brenda e Lucas"
+            >
+
+            <h2>Brenda ❤️</h2>
+
+            <p class="music-title">
+                Mirrors — Justin Timberlake
+            </p>
+
+            <button
+                id="btn"
+                onclick="toggleMusic()"
+            >
+                ▶
+            </button>
+
+            <div class="player-controls">
+
+                <span id="currentTime">
+                    0:00
+                </span>
+
+                <input
+                    type="range"
+                    id="progress"
+                    value="0"
+                    min="0"
+                    max="100"
+                >
+
+                <span id="duration">
+                    0:00
+                </span>
+
+            </div>
+
+            <audio id="music">
+                <source
+                    src="audio/mirrors.mp3"
+                    type="audio/mpeg"
+                >
+            </audio>
+
+        </div>
+
+    </div>
+
+    <section>
+
+        <p class="quote">
+            “Você é meu espelho favorito:
+            não porque reflete quem eu sou,
+            mas porque me mostra quem posso ser ao seu lado.”
+        </p>
+
+    </section>
+
+    <section>
+
+        <h2>Estamos juntos há</h2>
+
+        <div
+            id="counter"
+            class="counter"
+        ></div>
+
+    </section>
+
+    <section>
+
+        <h2>Nossos Momentos 📸</h2>
+
+        <div class="gallery">
+
+            <img
+                src="imagens/foto1.jpg"
+                alt="Foto 1"
+            >
+
+            <img
+                src="imagens/foto2.png"
+                alt="Foto 2"
+            >
+
+            <img
+                src="imagens/foto3.png"
+                alt="Foto 3"
+            >
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Para Você 💌</h2>
+
+        <div class="letter">
+
+            <p>Brenda,</p>
+
+            <br>
+
+            <p>
+                Desde o dia 10 de fevereiro de 2023,
+                minha vida ganhou mais cor,
+                mais sentido e mais felicidade.
+            </p>
+
+            <br>
+
+            <p>
+                Você esteve presente nos momentos
+                mais simples e também nos mais importantes,
+                transformando cada lembrança em algo especial.
+            </p>
+
+            <br>
+
+            <p>
+                Você é meu espelho favorito:
+                não porque reflete quem eu sou,
+                mas porque me mostra quem posso ser ao seu lado.
+            </p>
+
+            <br>
+
+            <p>
+                Obrigado por cada sorriso,
+                cada abraço,
+                cada conversa
+                e cada sonho compartilhado.
+            </p>
+
+            <br>
+
+            <p>
+                Se eu pudesse escolher novamente,
+                escolheria você em todas as vezes.
+            </p>
+
+            <br>
+
+            <p>Com amor,</p>
+
+            <p>
+                <strong>Lucas ❤️</strong>
+            </p>
+
+        </div>
+
+    </section>
+
+    <script>
+
+        const music =
+            document.getElementById("music");
+
+        const btn =
+            document.getElementById("btn");
+
+        const cover =
+            document.querySelector(".cover");
+
+        const progress =
+            document.getElementById("progress");
+
+        const currentTimeText =
+            document.getElementById("currentTime");
+
+        const durationText =
+            document.getElementById("duration");
+
+        function toggleMusic() {
+
+            if (music.paused) {
+
+                music.play();
+
+                btn.innerHTML = "❚❚";
+
+                cover.classList.add("playing");
+
+            } else {
+
+                music.pause();
+
+                btn.innerHTML = "▶";
+
+                cover.classList.remove("playing");
+
+            }
+
+        }
+
+        function formatTime(seconds) {
+
+            const minutes =
+                Math.floor(seconds / 60);
+
+            const secs =
+                Math.floor(seconds % 60);
+
+            return `${minutes}:${secs
+                .toString()
+                .padStart(2, "0")}`;
+
+        }
+
+        music.addEventListener(
+            "loadedmetadata",
+            () => {
+
+                durationText.textContent =
+                    formatTime(
+                        music.duration
+                    );
+
+            }
+        );
+
+        music.addEventListener(
+            "timeupdate",
+            () => {
+
+                const percent =
+                    (music.currentTime /
+                        music.duration) * 100;
+
+                progress.value = percent;
+
+                currentTimeText.textContent =
+                    formatTime(
+                        music.currentTime
+                    );
+
+            }
+        );
+
+        progress.addEventListener(
+            "input",
+            () => {
+
+                music.currentTime =
+                    (progress.value / 100) *
+                    music.duration;
+
+            }
+        );
+
+        const start =
+            new Date("2023-02-10T00:00:00");
+
+        function updateCounter() {
+
+            let diff =
+                Math.floor(
+                    (new Date() - start) / 1000
+                );
+
+            const years =
+                Math.floor(
+                    diff / (365 * 24 * 60 * 60)
+                );
+
+            diff %= (365 * 24 * 60 * 60);
+
+            const months =
+                Math.floor(
+                    diff / (30 * 24 * 60 * 60)
+                );
+
+            diff %= (30 * 24 * 60 * 60);
+
+            const days =
+                Math.floor(
+                    diff / (24 * 60 * 60)
+                );
+
+            diff %= (24 * 60 * 60);
+
+            const hours =
+                Math.floor(
+                    diff / (60 * 60)
+                );
+
+            diff %= (60 * 60);
+
+            const minutes =
+                Math.floor(diff / 60);
+
+            const seconds =
+                diff % 60;
+
+            document.getElementById(
+                "counter"
+            ).innerHTML = `
+                ${years} anos<br>
+                ${months} meses<br>
+                ${days} dias<br>
+                ${hours} horas<br>
+                ${minutes} minutos<br>
+                ${seconds} segundos ❤️
+            `;
+
+        }
+
+        updateCounter();
+
+        setInterval(
+            updateCounter,
+            1000
+        );
+
+    </script>
+
+</body>
+
+</html>
